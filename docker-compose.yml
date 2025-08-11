@@ -1,0 +1,21 @@
+services:
+  # ecom-api:
+  #   image: registry.recog.dev/ecom-api:stable
+  #   env_file:
+  #     - .env
+  #   ports:
+  #     - '3001:3001'
+  #   depends_on:
+  #     - redis
+
+  postgres:
+    container_name: express_betterauth
+    image: postgres
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: betterauth
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./data:/var/lib/postgresql/data
